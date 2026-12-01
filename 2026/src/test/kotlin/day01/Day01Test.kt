@@ -11,7 +11,7 @@ class Day01Test {
 
     @Test
     fun `part 1 example`() {
-        assertEquals(0L, part1(example))
+        assertEquals(186276L, part1(example))
     }
 
     @Test
