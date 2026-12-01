@@ -16,16 +16,16 @@ class Day01Test {
 
     @Test
     fun `part 1`() {
-        assertEquals(0L, part1(input))
+        assertEquals(329571312L, part1(input))
     }
 
     @Test
     fun `part 2 example`() {
-        assertEquals(0L, part2(example))
+        assertEquals(193050L, part2(example))
     }
 
     @Test
     fun `part 2`() {
-        assertEquals(0L, part2(input))
+        assertEquals(158870400L, part2(input))
     }
 }

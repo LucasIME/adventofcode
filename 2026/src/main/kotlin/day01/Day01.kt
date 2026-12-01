@@ -4,12 +4,15 @@ import java.util.PriorityQueue
 
 data class Entry(val x: Long, val freq: Int)
 
-fun part1(input: String): Long  {
+fun part1(input: String): Long = solve(input, compareBy { it.freq })
+fun part2(input: String): Long = solve(input, compareByDescending { it.freq })
+
+private fun solve(input: String, comparator: Comparator<Entry>): Long {
     val ids = input.lines().map { it.toLong() }
     val idsByFrequency = ids.groupingBy { it }.eachCount()
 
     val k = 3
-    val heap = PriorityQueue<Entry>( compareBy { it.freq } )
+    val heap = PriorityQueue(comparator)
     for ((id, f) in idsByFrequency) {
         heap.add(Entry(id, f))
         while (heap.size > k) {
@@ -23,5 +26,3 @@ fun part1(input: String): Long  {
 
     return e1.x * e2.x * e3.x
 }
-
-fun part2(input: String): Long = 0L
