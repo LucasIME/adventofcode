@@ -25,6 +25,31 @@ class Day02Test {
 
     @Test
     fun `part 1`() {
-        assertEquals(-1L, part1(input))
+        assertEquals(3743L, part1(input))
+    }
+
+    @Test
+    fun `part 2 example 0`() {
+        assertEquals(32L, part2("rybryb"))
+    }
+
+    @Test
+    fun `part 2 example 1`() {
+        assertEquals(33L, part2("vrvbvg"))
+    }
+
+    @Test
+    fun `part 2 example 2`() {
+        assertEquals(55L, part2("groovyyoyo"))
+    }
+
+    @Test
+    fun `part 2 example 3`() {
+        assertEquals(103L, part2("roygbvroygbvroygbv"))
+    }
+
+    @Test
+    fun `part 2`() {
+        assertEquals(6241L, part2(input))
     }
 }
