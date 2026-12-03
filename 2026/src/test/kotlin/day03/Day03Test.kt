@@ -37,4 +37,29 @@ class Day03Test {
     fun `part 1`() {
         assertEquals(340L, part1(input))
     }
+
+    @Test
+    fun `part 2 example 1`() {
+        assertEquals(1L, part2(readResource("/day03/ex6.txt")))
+    }
+
+    @Test
+    fun `part 2 example 2`() {
+        assertEquals(6L, part2(readResource("/day03/ex7.txt")))
+    }
+
+    @Test
+    fun `part 2 example 3`() {
+        assertEquals(5L, part2(readResource("/day03/ex8.txt")))
+    }
+
+    @Test
+    fun `part 2 example 4`() {
+        assertEquals(196L, part2(readResource("/day03/ex9.txt")))
+    }
+
+    @Test
+    fun `part 2`() {
+        assertEquals(1353L, part2(input))
+    }
 }
