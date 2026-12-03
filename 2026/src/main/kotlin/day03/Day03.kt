@@ -1,27 +1,16 @@
 package day03
 
-fun part1(input: String): Long  {
-    val grid = input.lines().map { it.toCharArray() }
-    var resp = 0L
-    for (row in grid.indices) {
-        for (col in grid[row].indices) {
-            if (grid[row][col] == '.') continue
-            val maxSize = grid[row].size - col
-            for (size in 1..maxSize) {
-                if (isSquare(grid, row, col, size)) resp++
-            }
-        }
-    }
-    return resp
-}
+fun part1(input: String) = solve(input, ::getDirs1)
 
-fun part2(input: String): Long  {
+fun part2(input: String) = solve(input, ::getDirs2)
+
+private fun solve(input: String, directions: (grid: List<CharArray>, row: Int, col: Int) -> List<Pair<Int, Int>>): Long {
     val grid = input.lines().map { it.toCharArray() }
     var resp = 0L
     for (row in grid.indices) {
         for (col in grid[row].indices) {
             if (grid[row][col] == '.') continue
-            val directions = getDirs(grid, row, col)
+            val directions = directions(grid, row, col)
             for (dir in directions) {
                 if (isSquare(grid, row, col, dir)) resp++
             }
@@ -30,7 +19,16 @@ fun part2(input: String): Long  {
     return resp
 }
 
-fun getDirs(grid: List<CharArray>, row: Int, col: Int) : List<Pair<Int, Int>> {
+fun getDirs1(grid: List<CharArray>, row: Int, col: Int) : List<Pair<Int, Int>> {
+    val resp = mutableListOf<Pair<Int, Int>>()
+    for (otherC in col+1..<grid[row].size) {
+        resp.add(0 to otherC - col)
+
+    }
+    return resp
+}
+
+fun getDirs2(grid: List<CharArray>, row: Int, col: Int) : List<Pair<Int, Int>> {
     val resp = mutableListOf<Pair<Int, Int>>()
     for (otherC in col+1..<grid[row].size) {
         for (otherR in row..<grid.size) {
@@ -39,17 +37,6 @@ fun getDirs(grid: List<CharArray>, row: Int, col: Int) : List<Pair<Int, Int>> {
         }
     }
     return resp
-}
-
-fun isSquare(grid: List<CharArray>, row: Int, col: Int, size: Int): Boolean {
-    val coords = listOf(
-        row to col,
-        row + size to col,
-        row to col + size,
-        row + size to col + size,
-    )
-
-    return coords.all { isValid(grid, it) && grid[it.first][it.second] == '#' }
 }
 
 fun isSquare(grid: List<CharArray>, row: Int, col: Int, dir: Pair<Int, Int>): Boolean {
