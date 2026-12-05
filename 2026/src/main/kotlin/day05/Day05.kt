@@ -2,7 +2,7 @@ package day05
 
 sealed interface Command {
 
-    fun applyTo(target: Long) : Long
+    fun applyTo(target: Long): Long
 
     data class Press(val n: Int) : Command {
         override fun applyTo(target: Long): Long {
@@ -37,20 +37,20 @@ sealed interface Command {
             }
 
             var out = 0L
-            digits.reversed().forEach { out = 10*out + it }
+            digits.reversed().forEach { out = 10 * out + it }
 
             return out
         }
     }
 
-    object Oct: Command {
+    object Oct : Command {
         override fun applyTo(target: Long): Long {
             val octString = target.toString(8)
             return octString.toLong()
         }
     }
 
-    object Backspace: Command {
+    object Backspace : Command {
         override fun applyTo(target: Long): Long {
             return target / 10
         }
@@ -64,71 +64,51 @@ private fun parseCommands(input: String): List<Command> {
 
 private fun parseSingleCommand(command: String): Command {
     val stripped = command.removeSurrounding("[", "]")
-    return when  {
+    return when {
         stripped.length == 1 -> Command.Press(stripped[0].toString().toInt())
         stripped[0] == '*' -> Command.Mult(stripped[1].toString().toInt())
         stripped[0] == '/' -> Command.Div(stripped[1].toString().toInt())
-        stripped.length == 4 && stripped[2] == '>' -> Command.Replace(stripped[0].toString().toLong(), stripped[3].toString().toLong())
+        stripped.length == 4 && stripped[2] == '>' -> Command.Replace(
+            stripped[0].toString().toLong(),
+            stripped[3].toString().toLong()
+        )
+
         stripped == "oct" -> Command.Oct
         stripped == "bksp" -> Command.Backspace
         else -> throw IllegalArgumentException(stripped)
     }
 }
 
-fun part1(input: String) : Long {
+fun part1(input: String) = solve(input, 3)
+
+fun part2(input: String) = solve(input, null)
+
+private fun solve(input: String, limit: Int?): Long {
     val commands = parseCommands(input)
-    val explored = explore(0, commands)
+    val explored = explore(0, commands, limit)
     return explored.sum()
 }
 
-private fun explore(n: Long, commands: List<Command> ): Set<Long>{
-    val explored = mutableSetOf<Long>()
-
-    var q = ArrayDeque<Long>()
-    q.add(n)
-
-    for (i in 0..3) {
-        val newQ = ArrayDeque<Long>()
-        while (q.isNotEmpty()) {
-            val curN = q.removeFirst()
-            explored.add(curN)
-
-            for(c in commands){
-                val newV = c.applyTo(curN)
-                newQ.add(newV)
-            }
-        }
-
-        q = newQ
-    }
-
-    return explored
-}
-
-fun part2(input: String) : Long {
-    val commands = parseCommands(input)
-    val explored = explore2(0, commands)
-    return explored.sum()
-}
-
-private fun explore2(n: Long, commands: List<Command> ): Set<Long>{
+private fun explore(n: Long, commands: List<Command>, limit: Int?): Set<Long> {
     val seen = mutableSetOf<Long>()
 
-    val q = ArrayDeque<Long>()
-    q.add(n)
+    val q = ArrayDeque<Pair<Long, Int>>()
+    q.add(n to 0)
 
     while (q.isNotEmpty()) {
-        val curN = q.removeFirst()
-        if (curN in seen) continue
+        val (curN, curLevel) = q.removeFirst()
         seen.add(curN)
 
-        for(c in commands){
+        if (limit != null && curLevel == limit) continue
+
+        for (c in commands) {
             val newV = c.applyTo(curN)
             if (newV < 10_000L && newV !in seen) {
-                q.add(newV)
+                q.add(newV to curLevel + 1)
             }
         }
     }
 
     return seen
 }
+
