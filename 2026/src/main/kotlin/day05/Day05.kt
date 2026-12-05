@@ -104,3 +104,31 @@ private fun explore(n: Long, commands: List<Command> ): Set<Long>{
 
     return explored
 }
+
+fun part2(input: String) : Long {
+    val commands = parseCommands(input)
+    val explored = explore2(0, commands)
+    return explored.sum()
+}
+
+private fun explore2(n: Long, commands: List<Command> ): Set<Long>{
+    val seen = mutableSetOf<Long>()
+
+    val q = ArrayDeque<Long>()
+    q.add(n)
+
+    while (q.isNotEmpty()) {
+        val curN = q.removeFirst()
+        if (curN in seen) continue
+        seen.add(curN)
+
+        for(c in commands){
+            val newV = c.applyTo(curN)
+            if (newV < 10_000L && newV !in seen) {
+                q.add(newV)
+            }
+        }
+    }
+
+    return seen
+}
