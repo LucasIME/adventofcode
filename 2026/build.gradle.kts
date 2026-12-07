@@ -8,6 +8,7 @@ repositories {
 
 dependencies {
     implementation("com.google.guava:guava:33.4.8-jre")
+    implementation("tools.aqua:z3-turnkey:4.14.1")
     testImplementation(kotlin("test"))
 }
 

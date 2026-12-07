@@ -18,4 +18,9 @@ class Day07Test {
     fun `part 1`() {
         assertEquals("19350,11895", part1(input))
     }
+
+    @Test
+    fun `part 2`() {
+        assertEquals("12949,12233", part2(input))
+    }
 }
