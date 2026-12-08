@@ -18,4 +18,14 @@ class Day08Test {
     fun `part 1`() {
         assertEquals("ckscvtksgnvtkwks", part1(input))
     }
+
+    @Test
+    fun `part 2 example`() {
+        assertEquals("edebcaac", part2(example))
+    }
+
+    @Test
+    fun `part 2`() {
+        assertEquals("kwcgnvvcsgnvtkwc", part2(input))
+    }
 }
