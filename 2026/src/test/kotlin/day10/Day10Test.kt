@@ -18,4 +18,14 @@ class Day10Test {
     fun `part 1`() {
         assertEquals(49312972800L, part1(input))
     }
+
+    @Test
+    fun `part 2 example`() {
+        assertEquals(11424, part2(example))
+    }
+
+    @Test
+    fun `part 2`() {
+        assertEquals(1345225728L, part2(input))
+    }
 }
